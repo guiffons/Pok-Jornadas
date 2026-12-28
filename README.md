@@ -20,53 +20,43 @@ Abaixo estão algumas capturas de tela do jogo rodando diretamente no navegador:
 
 ## Funcionalidades Principais
 
-- **151 Pokémon da Primeira Geração**: Base de dados completa com tipos, atributos base, lista de movimentos por nível e compatibilidade com Technical Machines (TMs).
-- **Motor de Batalha em Turnos Completo**:
-  - Mecânica de dano clássica baseada nas fórmulas oficiais.
-  - Tabela de tipos completa com cálculo de fraquezas, imunidades e STAB (Same-Type Attack Boost).
-  - Condições de status (Queimadura, Paralisia, Sono, Congelamento, Veneno) e acertos críticos.
-  - Animações de ataque e sprites frontais/traseiros.
-- **Progressão Fiel pela Região de Kanto**:
-  - Encontros de rotas com taxas de aparição fiéis.
-  - Desafio dos 8 Líderes de Ginásio (Brock, Misty, Lt. Surge, Erika, Koga, Sabrina, Blaine e Giovanni).
-  - Confrontos contra o Rival e membros da Equipe Rocket.
-  - Desafio final da Liga Pokémon (Elite dos Quatro e Campeão).
-- **Modos de Jogo e Customização**:
-  - **Dificuldades**: Fácil (com XP Share global), Normal e Difícil.
-  - **Modo Nuzlocke**: Regra opcional onde Pokémon nocauteados são desativados permanentemente e há limites de captura por área.
-- **Sistema de Salvamento e Gestão**:
-  - Múltiplos slots de salvamento salvos no navegador (`localStorage`).
-  - Função de exportação e importação de saves em formato JSON (permitindo continuar o progresso em qualquer dispositivo).
-- **Design Retrô Moderno e Responsivo**:
-  - Tipografia retrô com Press Start 2P combinada com layout limpo e intuitivo em Outfit.
-  - Compatibilidade otimizada para Desktop e dispositivos móveis (formato compacto estilo smartphone).
-  - Ciclo dinâmico de Dia e Noite integrado ao relógio do sistema.
+- **História completa**: começo, meio e fim em capítulos, com rival, Equipe Rocket, Liga Pokémon e um pós-jogo na Caverna Cerulean.
+- **Pokédex 151/151 possível em um único save**: a Pokédex mostra onde achar ou como evoluir cada espécie, há rastreio por área, lendários que podem ser tentados de novo e prêmios por meta (incluindo os outros iniciais e o Mew).
+- **Batalhas com regras da 3ª geração**: fórmula de dano, tipos, prioridade, habilidades, status, clima, PP, captura por espécie e curvas de experiência. São 278 golpes, cada um com sua animação em pixel e som.
+- **Biomas**: cada área tem cenário e lista de Pokémon próprios.
+- **Dificuldades**: Fácil, Normal e Difícil, além do modo Nuzlocke.
+- **Saves**: 5 slots com gravação automática, cópia de segurança, exportação e importação em JSON. Saves da versão antiga são convertidos.
+- **Português, inglês e espanhol**, no celular (em pé ou deitado) e no desktop.
 
 ---
 
 ## Estrutura do Projeto
 
 ```text
-Poke-Jornadas/
-├── css/
-│   └── style.css            # Folha de estilos central e design retrô moderno
-├── data/
-│   ├── encounters.json      # Dados de encontros selvagens por rota
-│   ├── learnsets.json       # Tabela de golpes aprendidos por nível
-│   ├── moves.json           # Detalhes, poder, acurácia e efeitos de cada movimento
-│   ├── pokemon.json         # Atributos base e estatísticas dos 151 Pokémon
-│   ├── tm_compat.json       # Compatibilidade de TMs por espécie
-│   └── type_chart.json      # Matriz de vantagens e fraquezas elementais
-├── docs/
-│   └── screenshots/         # Imagens de demonstração para a documentação
+├── css/style.css        # Visual
+├── data/                # Dados de origem (golpes, espécies, nomes traduzidos)
 ├── js/
-│   ├── data.js              # Estruturas e constantes de dados em memória
-│   └── main.js              # Lógica da interface, eventos de mapa e progressão
-├── battle_engine.js         # Mecânicas de combate e cálculo de batalhas
-├── fetch_poke_data.js       # Utilitário de sincronização de dados via PokéAPI
-├── index.html               # Ponto de entrada modular do jogo
-├── index-poke.html          # Versão consolidada standalone (tudo em um arquivo)
-└── README.md                # Documentação técnica e guia do projeto
+│   ├── i18n.js          # Textos da interface
+│   ├── gamedata.js      # Gerado por tools/build.js (não editar)
+│   ├── dados.js         # Espécies, golpes, itens, áreas, encontros, treinadores
+│   ├── core.js          # Estado do jogo e saves
+│   ├── audio.js         # Sons e música sintetizados
+│   ├── scene.js         # Cenários dos biomas
+│   ├── fx.js            # Animações dos golpes
+│   ├── story.js         # História
+│   ├── battle.js        # Motor de batalha
+│   └── ui.js            # Telas
+├── tools/build.js       # Gera gamedata.js e index-poke.html
+├── index.html           # Jogo
+└── index-poke.html      # Jogo inteiro em um arquivo só (gerado)
+```
+
+`js/main.js`, `js/data.js` e `battle_engine.js` são da versão anterior e não são mais carregados.
+
+Depois de mudar qualquer arquivo de `js/`, `css/`, `data/` ou o `index.html`, gere a versão de um arquivo só:
+
+```bash
+node tools/build.js
 ```
 
 ---
@@ -108,8 +98,9 @@ Em seguida, acesse no seu navegador: `http://localhost:8000`
 ## Tecnologias Utilizadas
 
 - **HTML5 Semântico**: Estruturação de telas, menus e camadas da aplicação.
-- **CSS3 / Flexbox / Grid**: Design modular, estilização glassmorphism, animações e responsividade.
-- **JavaScript (ES6+)**: Lógica da máquina de estados do RPG, motor de combate e persistência.
+- **CSS3 / Flexbox / Grid**: Design modular, animações e responsividade.
+- **JavaScript (ES6+)**: Lógica do RPG, motor de combate e persistência, sem bibliotecas.
+- **Canvas e Web Audio**: Cenários, efeitos, sons e música.
 - **PokéAPI**: Fonte de dados para metadados e sprites oficiais.
 
 ---

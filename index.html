@@ -4,11 +4,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a2036">
   <title>Jornada Kanto</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;600;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -16,96 +16,79 @@
   <div id="app">
 
     <section id="title" class="screen on">
-      <div class="title-dots" id="titleDotsContainer"></div>
-      <div class="logo" style="position:relative;z-index:2">
-        <div class="title-emblem">
-          <div class="em-hex"></div>
-          <span class="em-text">PK</span>
-        </div>
-        <div class="title-logo-text">
-          <span class="title-line1">Jornada</span>
-          <span class="title-line2">KANTO</span>
-          <span class="title-line3">Pokémon RPG</span>
-        </div>
-        <p class="small" id="titleSub" style="margin:0;position:relative;z-index:2;color:#6a7080;font-size:10px"></p>
-        <p class="gen2note" id="gen2Note" style="position:relative;z-index:2"></p>
+      <canvas id="titleBg"></canvas>
+      <div class="logo">
+        <h1><span>JORNADA</span>KANTO</h1>
+        <p id="titleSub"></p>
       </div>
-      <div class="menu-stack glass">
-        <button class="btn primary" id="btNew" onclick="screenCreate()"></button>
-        <button class="btn" id="btCont" onclick="openSaves('load')"></button>
-        <button class="btn" id="btImport" onclick="importSave()"></button>
-        <button class="btn" id="btBadges" onclick="openBadgeGallery()"></button>
-        <button class="btn" id="btCfg" onclick="openSettings('title')"></button>
-        <button class="btn" id="btCredits" onclick="openCredits()"></button>
+      <div class="title-menu">
+        <button class="btn red cont" id="btGo" onclick="doLoad(lastSlot())"></button>
+        <button class="btn" id="btNew" onclick="newGame()"></button>
+        <div class="row2">
+          <button class="btn" id="btCont" onclick="openSaves('load')"></button>
+          <button class="btn" id="btImport" onclick="importSave()"></button>
+        </div>
+        <div class="row3e">
+          <button class="btn sm" id="btBadges" onclick="openBadgeGallery()"></button>
+          <button class="btn sm" id="btCfg" onclick="openSettings('title')"></button>
+          <button class="btn sm" id="btCredits" onclick="openCredits()"></button>
+        </div>
+        <p id="gen2Note"></p>
       </div>
-      <p class="small" id="titleClock" style="position:relative;z-index:2;margin:0;color:#3a4060"></p>
     </section>
 
-    <section id="create" class="screen">
-      <div class="topbar"><span class="grow" id="crTop"></span></div>
-      <div class="body" id="crBody"></div>
-    </section>
-
-    <section id="starter" class="screen">
-      <div class="topbar"><span class="grow" id="stTop"></span></div>
-      <div class="body" id="stBody"></div>
-    </section>
-
-    <section id="rules" class="screen">
-      <div class="topbar"><span class="grow" id="ruTop"></span></div>
-      <div class="body" id="ruBody"></div>
-    </section>
+    <section id="create" class="screen"><header class="topbar"><span id="crTop"></span></header><div class="body" id="crBody"></div></section>
+    <section id="rules" class="screen"><header class="topbar"><span id="ruTop"></span></header><div class="body" id="ruBody"></div></section>
+    <section id="starter" class="screen"><header class="topbar"><span id="stTop"></span></header><div class="body" id="stBody"></div></section>
 
     <section id="map" class="screen">
-      <div class="topbar">
-        <span class="grow" id="tbName"></span>
-        <span class="badgebar" id="tbBadges"></span>
-        <span id="tbMoney"></span>
+      <header class="topbar"><span id="tbName"></span><b id="tbMoney"></b></header>
+      <div class="stage">
+        <div class="body" id="mapBody"></div>
+        <div class="ovl" id="mapOvl"></div>
       </div>
-      <div class="body" id="mapBody"></div>
-      <div class="ovl" id="mapOvl"></div>
+      <nav id="nav"></nav>
     </section>
 
     <section id="battle" class="screen">
-      <div class="field" id="field">
-        <div class="bgL" id="bgL"></div>
-        <div class="horizon"></div>
-        <div class="ground" id="bgGround"></div>
-        <div class="groundShade"></div>
-        <div class="pad foe" id="padFoe"></div>
-        <div class="pad me" id="padMe"></div>
+      <div id="field">
+        <canvas id="fieldBg"></canvas>
+        <div id="dayNight"></div>
         <div class="side foe" id="foeWrap"><img id="foeImg" alt=""></div>
         <div class="side me" id="meWrap"><img id="meImg" alt=""></div>
         <img class="trainerSprite" id="trainerFoe" alt="">
         <img class="trainerSprite" id="trainerMe" alt="">
+        <img id="ballFx" alt="">
+        <canvas id="fxLayer"></canvas>
         <div class="plate foe" id="plateFoe"></div>
         <div class="plate me" id="plateMe"></div>
-        <div id="dayNight"></div>
-        <div id="fxLayer"></div>
-        <img id="ballFx" alt="">
-        <div id="battleFade"></div>
+        <div id="wipe"></div>
       </div>
-      <div id="logbox"></div>
-      <div class="menu" id="menu"></div>
+      <div id="logbox" aria-live="polite"></div>
+      <div id="menu"></div>
       <div class="ovl" id="ovl"></div>
-      <div class="toast" id="toast"></div>
+      <div id="toast"></div>
     </section>
 
-    <div id="evoScreen">
-      <div class="evo-stage">
-        <div class="evo-rays" id="evoRays"></div>
-        <img id="evoSprite" alt="">
-      </div>
-      <p id="evoText"></p>
-      <button class="btn gold" id="evoContinueBtn" style="display:none;margin-top:10px"></button>
-    </div>
-
-    <input type="file" id="fileIn" accept="application/json,.json" style="display:none">
+    <div id="titleOvl" class="ovl"></div>
+    <div id="evoScreen"><canvas id="evoBg"></canvas><img id="evoSprite" alt=""><p id="evoText"></p><button class="btn red big" id="evoContinueBtn"></button></div>
+    <div id="fame"></div>
+    <div id="scene"></div>
+    <div id="modal"></div>
+    <div id="notify" role="status"></div>
+    <input type="file" id="fileIn" accept="application/json,.json" hidden>
   </div>
-  <script src="battle_engine.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/gamedata.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/ui.js"></script>
 </body>
 
 </html>
-
