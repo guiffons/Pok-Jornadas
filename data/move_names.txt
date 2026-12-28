@@ -1,0 +1,223 @@
+leech-seed|Semente Sugadora|Drenadoras
+growth|Crescimento|Desarrollo
+sweet-scent|Aroma Doce|Dulce Aroma
+synthesis|Síntese|Síntesis
+dragon-rage|Fúria do Dragão|Furia Dragón
+fire-spin|Giro de Fogo|Giro Fuego
+smokescreen|Cortina de Fumaça|Pantalla de Humo
+slash|Talho|Cuchillada
+scary-face|Cara Assustadora|Cara Susto
+heat-wave|Onda de Calor|Onda Ígnea
+water-gun|Jato d'Água|Pistola Agua
+withdraw|Recolher|Refugio
+skull-bash|Cabeçada Brutal|Cabezazo
+bubble|Bolhas|Burbuja
+protect|Proteção|Protección
+rapid-spin|Giro Rápido|Giro Rápido
+rain-dance|Dança da Chuva|Danza Lluvia
+string-shot|Tiro de Seda|Disparo Demora
+harden|Endurecer|Fortaleza
+whirlwind|Redemoinho|Remolino
+supersonic|Supersônico|Supersónico
+stun-spore|Esporo Paralisante|Paralizador
+safeguard|Salvaguarda|Velo Sagrado
+silver-wind|Vento Prateado|Viento Plata
+fury-attack|Ataque de Fúria|Ataque Furia
+twineedle|Agulha Dupla|Doble Ataque
+pin-missile|Míssil de Agulhas|Pin Misil
+agility|Agilidade|Agilidad
+rage|Raiva|Furia
+focus-energy|Foco Total|Foco Energía
+endeavor|Esforço|Esfuerzo
+sand-attack|Ataque de Areia|Ataque Arena
+mirror-move|Imitação Espelhada|Movimiento Espejo
+feather-dance|Dança das Penas|Danza Pluma
+hyper-fang|Hiperpresa|Hipercolmillo
+super-fang|Superpresa|Superdiente
+leer|Encarada|Malicioso
+peck|Bicada|Picotazo
+aerial-ace|Ás dos Ares|Golpe Aéreo
+wrap|Embrulho|Constricción
+screech|Guincho|Chirrido
+haze|Névoa|Niebla
+glare|Olhar Penetrante|Deslumbrar
+stockpile|Estocar|Reserva
+spit-up|Cuspir|Escupir
+swallow|Engolir|Tragar
+slam|Pancada|Atizar
+double-team|Cópias|Doble Equipo
+light-screen|Tela de Luz|Pantalla de Luz
+defense-curl|Enrolar-se|Rizo Defensa
+swift|Estrelas Velozes|Rapidez
+sandstorm|Tempestade de Areia|Tormenta de Arena
+sand-tomb|Tumba de Areia|Bucle Arena
+double-kick|Chute Duplo|Doble Patada
+crunch|Mastigada|Triturar
+flatter|Bajulação|Camelo
+helping-hand|Mão Amiga|Refuerzo
+body-slam|Corpo a Corpo|Golpe Cuerpo
+superpower|Superpoder|Fuerza Bruta
+horn-attack|Chifrada|Cornada
+horn-drill|Broca de Chifre|Perforador
+thrash|Descontrole|Saña
+megahorn|Megachifre|Megacuerno
+pound|Tapa|Destructor
+double-slap|Tapa Duplo|Doble Bofetón
+sing|Canto|Canto
+minimize|Minimizar|Reducción
+metronome|Metrônomo|Metrónomo
+encore|Bis|Otra Vez
+moonlight|Luz do Luar|Luz Lunar
+follow-me|Siga-me|Señuelo
+meteor-mash|Punho Meteoro|Puño Meteoro
+cosmic-power|Poder Cósmico|Masa Cósmica
+roar|Rugido|Rugido
+confuse-ray|Raio Confuso|Rayo Confuso
+will-o-wisp|Fogo-Fátuo|Fuego Fatuo
+imprison|Aprisionar|Cerca
+grudge|Rancor|Rabia
+double-edge|Gume Duplo|Doble Filo
+disable|Desativar|Anulación
+mimic|Mímica|Mimético
+rest|Descanso|Descanso
+rollout|Rolagem|Desenrollar
+hyper-voice|Hipervoz|Vozarrón
+leech-life|Sugar Vida|Chupavidas
+mean-look|Olhar Maligno|Mal de Ojo
+poison-fang|Presa Venenosa|Colmillo Veneno
+astonish|Assombro|Impresionar
+air-cutter|Corte de Ar|Aire Afilado
+absorb|Absorver|Absorber
+petal-dance|Dança das Pétalas|Danza Pétalo
+mega-drain|Megadreno|Megaagotar
+aromatherapy|Aromaterapia|Aromaterapia
+spore|Esporo|Espora
+giga-drain|Gigadreno|Gigadrenado
+foresight|Previsão|Profecía
+fissure|Fissura|Fisura
+dig|Cavar|Excavar
+mud-slap|Tapa de Lama|Bofetón Lodo
+magnitude|Magnitude|Magnitud
+tri-attack|Triataque|Triataque
+pay-day|Dia de Pagamento|Día de Pago
+feint-attack|Ataque Dissimulado|Finta
+swagger|Provocação|Contoneo
+fake-out|Susto|Sorpresa
+psych-up|Autossugestão|Más Psique
+water-sport|Jogo d'Água|Hidrochorro
+seismic-toss|Lançamento Sísmico|Movimiento Sísmico
+cross-chop|Golpe Cruzado|Tajo Cruzado
+take-down|Derrubada|Derribo
+flame-wheel|Roda de Fogo|Rueda Fuego
+odor-sleuth|Rastreio|Rastreo
+extreme-speed|Velocidade Extrema|Velocidad Extrema
+belly-drum|Tambor de Barriga|Tambor
+submission|Submissão|Sumisión
+mind-reader|Leitura Mental|Telépata
+teleport|Teleporte|Teletransporte
+recover|Recuperação|Recuperación
+reflect|Refletir|Reflejo
+kinesis|Cinese|Kinético
+future-sight|Visão do Futuro|Premonición
+trick|Truque|Truco
+role-play|Encenação|Imitación
+calm-mind|Mente Calma|Paz Mental
+dynamic-punch|Soco Dinâmico|Puño Dinámico
+vital-throw|Arremesso Vital|Tiro Vital
+revenge|Vingança|Desquite
+barrier|Barreira|Barrera
+constrict|Apertar|Restricción
+self-destruct|Autodestruição|Autodestrucción
+explosion|Explosão|Explosión
+mud-sport|Jogo de Lama|Chapoteo Lodo
+rock-blast|Rajada de Pedras|Pedrada
+stomp|Pisotão|Pisotón
+bounce|Quicar|Bote
+amnesia|Amnésia|Amnesia
+curse|Maldição|Maldición
+yawn|Bocejo|Bostezo
+sonic-boom|Estrondo Sônico|Bomba Sónica
+zap-cannon|Canhão Elétrico|Electrocañón
+lock-on|Mira Travada|Fijar Blanco
+metal-sound|Som Metálico|Eco Metálico
+false-swipe|Golpe Falso|Falso Tortazo
+fury-cutter|Corte de Fúria|Corte Furia
+knock-off|Derrubar Item|Desarme
+uproar|Algazarra|Alboroto
+aurora-beam|Raio Aurora|Rayo Aurora
+signal-beam|Raio Sinal|Rayo Señal
+sheer-cold|Frio Absoluto|Frío Polar
+sludge|Lodo|Residuos
+poison-gas|Gás Venenoso|Gas Venenoso
+acid-armor|Armadura Ácida|Armadura Ácida
+memento|Lembrança|Legado
+clamp|Prensa|Tenaza
+icicle-spear|Lança de Gelo|Carámbano
+spike-cannon|Canhão de Espinhos|Clavo Cañón
+spikes|Espinhos|Púas
+night-shade|Sombra Noturna|Tinieblas
+dream-eater|Devorador de Sonhos|Come Sueños
+nightmare|Pesadelo|Pesadilla
+spite|Despeito|Rencor
+destiny-bond|Laço do Destino|Mismo Destino
+shadow-punch|Soco Sombrio|Puño Sombra
+bind|Amarrar|Atadura
+iron-tail|Cauda de Ferro|Cola Férrea
+meditate|Meditar|Meditación
+vice-grip|Pinça|Agarre
+guillotine|Guilhotina|Guillotina
+crabhammer|Martelo-Caranguejo|Martillazo
+flail|Debater-se|Azote
+mud-shot|Tiro de Lama|Disparo Lodo
+mirror-coat|Manto Espelhado|Manto Espejo
+charge|Carregar|Carga
+barrage|Bombardeio|Presa
+egg-bomb|Bomba-Ovo|Bomba Huevo
+bonemerang|Ossomerangue|Huesomerang
+bone-rush|Investida de Ossos|Ataque Óseo
+mega-kick|Megachute|Megapatada
+jump-kick|Voadora|Patada Salto
+rolling-kick|Chute Rodado|Patada Giro
+reversal|Reversão|Inversión
+endure|Resistir|Aguante
+comet-punch|Soco Cometa|Puño Cometa
+mega-punch|Megassoco|Megapuño
+fire-punch|Soco de Fogo|Puño Fuego
+ice-punch|Soco de Gelo|Puño Hielo
+thunder-punch|Soco Trovão|Puño Trueno
+counter|Contra-ataque|Contraataque
+mach-punch|Soco Mach|Ultrapuño
+detect|Detectar|Detección
+sky-uppercut|Gancho Celeste|Gancho Alto
+refresh|Revigorar|Alivio
+smog|Fumaça Tóxica|Polución
+soft-boiled|Ovo Cozido|Amortiguador
+ingrain|Enraizar|Arraigo
+tickle|Cócegas|Cosquillas
+dizzy-punch|Soco Zonzo|Puño Mareo
+twister|Ciclone|Ciclón
+dragon-dance|Dança do Dragão|Danza Dragón
+waterfall|Cachoeira|Cascada
+camouflage|Camuflagem|Camuflaje
+substitute|Substituto|Sustituto
+baton-pass|Passar o Bastão|Relevo
+recycle|Reciclar|Reciclaje
+magical-leaf|Folha Mágica|Hoja Mágica
+lovely-kiss|Beijo Adormecedor|Beso Amoroso
+powder-snow|Neve em Pó|Nieve Polvo
+perish-song|Canção Final|Canto Mortal
+fake-tears|Lágrimas Falsas|Llanto Falso
+sunny-day|Dia Ensolarado|Día Soleado
+splash|Pulinho|Salpicadura
+mist|Bruma|Neblina
+transform|Transformar|Transformación
+sharpen|Afiar|Afilar
+conversion|Conversão|Conversión
+conversion-2|Conversão 2|Conversión 2
+ancient-power|Poder Ancestral|Poder Pasado
+snore|Ronco|Ronquido
+sleep-talk|Sonambulismo|Sonámbulo
+block|Bloqueio|Bloqueo
+covet|Cobiça|Antojo
+sky-attack|Ataque dos Céus|Ataque Aéreo
+outrage|Ultraje|Enfado
