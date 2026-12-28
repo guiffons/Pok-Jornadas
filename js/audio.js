@@ -64,9 +64,10 @@ const Snd = {
       case 'evolve': [262, 330, 392, 523, 659, 784, 1046, 1318].forEach((f, i) => T(f, f * 1.01, .22, 'triangle', .09, i * .12)); break;
     }
   },
+  cries: 'https://raw.githubusercontent.com/PokeAPI/cries/main/',
   cry(id) {
     if (!OPT.sfx) return;
-    const a = new Audio(`https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${id}.ogg`);
+    const a = new Audio(`${this.cries}cries/pokemon/latest/${id}.ogg`);
     a.volume = .25; a.play().catch(() => { });
   },
   /* trilhas próprias: melodia e baixo em semitons (null = pausa) */

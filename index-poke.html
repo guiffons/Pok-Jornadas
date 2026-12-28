@@ -2421,9 +2421,10 @@ const Snd = {
       case 'evolve': [262, 330, 392, 523, 659, 784, 1046, 1318].forEach((f, i) => T(f, f * 1.01, .22, 'triangle', .09, i * .12)); break;
     }
   },
+  cries: 'https://raw.githubusercontent.com/PokeAPI/cries/main/',
   cry(id) {
     if (!OPT.sfx) return;
-    const a = new Audio(`https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${id}.ogg`);
+    const a = new Audio(`${this.cries}cries/pokemon/latest/${id}.ogg`);
     a.volume = .25; a.play().catch(() => { });
   },
   /* trilhas próprias: melodia e baixo em semitons (null = pausa) */
@@ -3455,9 +3456,34 @@ function closeEnd(k) {
 </script>
   <script>
 /* Interface: telas, painéis e o passo a passo da jornada */
-const SP = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
-const ITSP = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/';
-const BDSP = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/badges/';
+/* As imagens vêm do repositório PokeAPI/sprites. Algumas redes bloqueiam o endereço principal,
+   então há outros que servem os mesmos arquivos; o jogo usa o primeiro que responder. */
+const Net = {
+  hosts: [r => `https://raw.githubusercontent.com/PokeAPI/${r}/`, r => `https://raw.githack.com/PokeAPI/${r}/`, r => `https://cdn.jsdelivr.net/gh/PokeAPI/${r.replace('/', '@')}/`, r => `https://cdn.statically.io/gh/PokeAPI/${r}/`],
+  ok: new Set(),
+  base(k) { return this.hosts[k]('sprites/master'); },
+  of(url) { return this.hosts.findIndex((_, k) => url.startsWith(this.base(k))); },
+  use(k) {
+    SP = this.base(k) + 'sprites/pokemon/'; ITSP = this.base(k) + 'sprites/items/'; BDSP = this.base(k) + 'sprites/badges/'; Snd.cries = this.hosts[k]('cries/main');
+    document.querySelectorAll('img').forEach(im => { const j = this.of(im.src); if (j >= 0 && j !== k && !im.naturalWidth) { im.style.visibility = ''; im.src = this.base(k) + im.src.slice(this.base(j).length); } });
+  },
+  probe(k) {
+    return new Promise((yes, no) => { const im = new Image(), end = v => { clearTimeout(tm); im.onload = im.onerror = null; if (v) { this.ok.add(k); yes(k); } else no(k); }, tm = setTimeout(() => end(false), 6000); im.onload = () => end(true); im.onerror = () => end(false); im.src = this.base(k) + 'sprites/pokemon/25.png'; });
+  },
+  start() {
+    /* imagem que falha num endereço morto tenta o próximo; num endereço bom, segue o onerror dela (arquivo que não existe) */
+    document.addEventListener('error', e => {
+      const im = e.target; if (!im || im.tagName !== 'IMG') return; const k = this.of(im.src); if (k < 0 || this.ok.has(k)) return;
+      const n = this.hosts.findIndex((_, j) => this.ok.has(j)); if (n >= 0) { e.stopPropagation(); im.src = this.base(n) + im.src.slice(this.base(k).length); }
+    }, true);
+    const first = this.probe(0); let late;
+    const slow = new Promise(r => { late = setTimeout(r, 1500); }), rest = () => Promise.any([first, ...this.hosts.slice(1).map((_, i) => this.probe(i + 1))]);
+    return Promise.race([first, slow.then(() => Promise.reject())]).catch(rest).then(k => { this.use(k); }, () => {
+      notify(L('As imagens não carregaram: esta rede parece bloquear os endereços delas. O jogo funciona, mas sem os desenhos.', 'Images did not load: this network seems to block their addresses. The game works, but without the pictures.', 'Las imágenes no cargaron: esta red parece bloquear sus direcciones. El juego funciona, pero sin los dibujos.'), 9000);
+    }).finally(() => clearTimeout(late));
+  }
+};
+let SP = Net.base(0) + 'sprites/pokemon/', ITSP = Net.base(0) + 'sprites/items/', BDSP = Net.base(0) + 'sprites/badges/';
 const TRSP = 'https://play.pokemonshowdown.com/sprites/trainers/';
 const sprite = (m, back) => SP + 'versions/generation-v/black-white/animated/' + (back ? 'back/' : '') + (m.shiny ? 'shiny/' : '') + m.id + '.gif';
 const spriteFb = (m, back) => SP + (back ? 'back/' : '') + (m.shiny ? 'shiny/' : '') + m.id + '.png';
@@ -4006,7 +4032,7 @@ function tryRun() { if (B.busy) return; if (B.wild) return turn({ type: 'run' })
 
 /* ---------- arranque ---------- */
 function boot() {
-  loadOpts(); refreshTitle(); show('title');
+  loadOpts(); refreshTitle(); show('title'); Net.start();
   $('battle').addEventListener('pointerdown', e => { if (skipWait && !e.target.closest('button,.ovl,.toast')) skipWait(); });
   let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if ($('title').classList.contains('on')) paintTitle(); if (B && !B.over) { paintField(LOC[G.loc].bg); drawMon('me'); drawMon('foe'); } }, 200); });
 }
