@@ -51,8 +51,6 @@ Abaixo estão algumas capturas de tela do jogo rodando diretamente no navegador:
 └── index-poke.html      # Jogo inteiro em um arquivo só (gerado)
 ```
 
-`js/main.js`, `js/data.js` e `battle_engine.js` são da versão anterior e não são mais carregados.
-
 Depois de mudar qualquer arquivo de `js/`, `css/`, `data/` ou o `index.html`, gere a versão de um arquivo só:
 
 ```bash
